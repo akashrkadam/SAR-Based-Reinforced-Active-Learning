@@ -53,9 +53,9 @@ class RALAcquisitionEnvironment:
             manifest_path=MANIFEST_PATH
         )
 
-        # ----------------------------------------------------
+        
         # Load manifest for the initial labeled Seed pool.
-        # ----------------------------------------------------
+        
 
         if not MANIFEST_PATH.exists():
             raise FileNotFoundError(MANIFEST_PATH)
@@ -104,9 +104,9 @@ class RALAcquisitionEnvironment:
             columns={"class_label": "label"}
         ).reset_index(drop=True)
 
-        # ----------------------------------------------------
+        
         # Load Agent candidate metadata and initial states.
-        # ----------------------------------------------------
+        
 
         if not METADATA_PATH.exists():
             raise FileNotFoundError(METADATA_PATH)
@@ -162,9 +162,9 @@ class RALAcquisitionEnvironment:
                     raise ValueError("Candidate state mapping is inconsistent.")
         
 
-        # ----------------------------------------------------
+        
         # Episode history
-        # ----------------------------------------------------
+        
 
         self.selected_image_ids = []
         self.selected_mmsi_history = []
@@ -378,12 +378,6 @@ class RALAcquisitionEnvironment:
             "mean_entropy": float(entropy.mean()),
         }
 
-    
-    # EXECUTE ONE ACQUISITION STEP
-    
-
-    
-    
     # EXECUTE ONE ACQUISITION STEP
     
 
@@ -463,9 +457,9 @@ class RALAcquisitionEnvironment:
         if not selected_image_ids:
             raise ValueError("Selected batch cannot be empty.")
 
-        # ----------------------------------------------------
+        
         # 1. Validate selected IDs
-        # ----------------------------------------------------
+        
 
         if len(selected_image_ids) != len(set(selected_image_ids)):
             raise ValueError(
@@ -495,9 +489,9 @@ class RALAcquisitionEnvironment:
                 f"Invalid IDs: {list(unavailable_ids)[:5]}"
             )
 
-        # ----------------------------------------------------
+        
         # 2. Validate batch size against remaining budget
-        # ----------------------------------------------------
+        
 
         remaining_budget = (
             self.acquisition_budget - self.selected_count
@@ -514,9 +508,9 @@ class RALAcquisitionEnvironment:
                 f"received {len(selected_image_ids)}."
             )
 
-        # ----------------------------------------------------
+        
         # 3. Validate vessel-level constraint
-        # ----------------------------------------------------
+        
 
         selected = (
             self.candidates
@@ -588,15 +582,15 @@ class RALAcquisitionEnvironment:
                 "Selected batch violates the one-image-per-MMSI constraint."
             )
 
-        # ----------------------------------------------------
+        
         # 1. Reveal labels only after action validation
-        # ----------------------------------------------------
+        
 
         annotations = self.oracle.reveal(selected_image_ids)
 
-        # ----------------------------------------------------
+        
         # 2. Update labeled pool
-        # ----------------------------------------------------
+        
 
         selected_records = selected[
             ["image_id", "mmsi"]
@@ -622,9 +616,9 @@ class RALAcquisitionEnvironment:
             ignore_index=True,
         )
 
-        # ----------------------------------------------------
+        
         # 3. Update selection history
-        # ----------------------------------------------------
+        
 
         selected_mmsi = (
             selected["mmsi"].astype(str).tolist()
@@ -636,33 +630,33 @@ class RALAcquisitionEnvironment:
         self.selected_count += len(selected)
         self.round_index += 1
 
-        # ----------------------------------------------------
+        
         # 4. Remove selected candidates
-        # ----------------------------------------------------
+        
 
         self.candidates = remove_selected_candidates(
             self.candidates,
             selected_image_ids,
         )
 
-        # ----------------------------------------------------
+        
         # 5. Check episode completion
-        # ----------------------------------------------------
+        
 
         self.done = (
             self.selected_count >= self.acquisition_budget
             or len(self.candidates) == 0
         )
 
-        # ----------------------------------------------------
+        
         # 6. Construct next observation
-        # ----------------------------------------------------
+        
 
         next_observation = self.get_observation()
 
-        # ----------------------------------------------------
+        
         # 7. Return execution information
-        # ----------------------------------------------------
+        
 
         info = {
             "round": self.round_index,
