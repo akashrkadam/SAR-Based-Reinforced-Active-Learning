@@ -1,0 +1,89 @@
+# ==========================================
+# Python Cache Files
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+
+# ==========================================
+# IDE and Editor Files
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==========================================
+# Operating System Files
+# ==========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# Datasets and Private Data
+# ==========================================
+data/
+dataset/
+datasets/
+private_data/
+manifests/
+
+*.tif
+*.tiff
+
+# ==========================================
+# Generated Outputs and Results
+# ==========================================
+outputs/
+output/
+results/
+artifacts/
+checkpoints/
+runs/
+tensorboard/
+wandb/
+
+*.log
+
+# ==========================================
+# Model Weights and Serialized Artifacts
+# ==========================================
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.parquet
+
+# ==========================================
+# Local Configuration and Credentials
+# ==========================================
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+
+# ==========================================
+# Temporary Files
+# ==========================================
+*.tmp
+*.bak
+*.old
+*.orig

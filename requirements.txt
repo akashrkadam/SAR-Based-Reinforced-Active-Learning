@@ -1,0 +1,27 @@
+# SAR Classification & Active Learning Demo
+# Python 3.10 or 3.11 recommended
+# ==========================================
+
+# Deep Learning
+torch>=2.1
+torchvision>=0.16
+
+# Numerical Computing
+numpy>=1.24,<3
+scipy>=1.10,<2
+
+# Data Processing
+pandas>=2.0,<3
+
+# Machine Learning
+scikit-learn>=1.3,<2
+
+# Image Processing
+tifffile>=2023.7
+pytorch-msssim>=1.0
+
+# Visualization
+matplotlib>=3.7
+
+# Testing
+pytest>=7.4
